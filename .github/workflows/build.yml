@@ -7,19 +7,18 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v7
         with:
-          python-version: "3.12"
-      - name: Install dependencies and build
+          node-version: "24"
+      - name: Install and build
         run: |
-          pip install pyinstaller
-          if (Test-Path requirements.txt) { pip install -r requirements.txt }
-          pyinstaller --onefile main.py
-      - name: Upload executable
+          npm ci
+          npm run build
+      - name: Upload build output
         uses: actions/upload-artifact@v7
         with:
-          name: windows-executable
-          path: dist/*.exe
+          name: build-output
+          path: dist/
